@@ -71,7 +71,7 @@ Utility functions include:
 
 data = dict(
        name='aenum',
-       version='3.1.18a1',
+       version='3.1.18a2',
        url='https://github.com/ethanfurman/aenum',
        packages=['aenum'],
        package_data={
@@ -106,6 +106,8 @@ data = dict(
             'Programming Language :: Python :: 3.11',
             'Programming Language :: Python :: 3.12',
             'Programming Language :: Python :: 3.13',
+            'Programming Language :: Python :: 3.14',
+            'Programming Language :: Python :: 3.15',
             ],
     )
 

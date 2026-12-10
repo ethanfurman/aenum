@@ -1,7 +1,7 @@
 from __future__ import print_function
 
 __all__ = [
-        'pyver', 'PY2', 'PY2_6', 'PY3', 'PY3_3', 'PY3_4', 'PY3_5', 'PY3_6', 'PY3_7', 'PY3_11',
+        'pyver', 'PY2', 'PY2_6', 'PY3', 'PY3_3', 'PY3_4', 'PY3_5', 'PY3_6', 'PY3_7', 'PY3_11', 'PY3_12',
         '_or_', '_and_', '_xor_', '_inv_', '_abs_', '_add_', '_floordiv_', '_lshift_',
         '_rshift_', '_mod_', '_mul_', '_neg_', '_pos_', '_pow_', '_truediv_', '_sub_',
         'unicode', 'basestring', 'baseinteger', 'long', 'NoneType', '_Addendum',
@@ -24,6 +24,7 @@ PY3_5 = (3, 5)
 PY3_6 = (3, 6)
 PY3_7 = (3, 7)
 PY3_11 = (3, 11)
+PY3_12 = (3, 12)
 
 import re
 

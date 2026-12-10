@@ -2,7 +2,7 @@ from . import EnumMeta, Enum, IntEnum, Flag, IntFlag, StrEnum, UniqueEnum, AutoE
 from . import NamedTuple, TupleSize, MagicValue, AddValue, NoAlias, Unique, MultiValue
 from . import AutoNumberEnum,MultiValueEnum, OrderedEnum, unique, skip, extend_enum, auto
 from ._enum import StdlibEnumMeta, StdlibEnum, StdlibIntEnum, StdlibFlag, StdlibIntFlag, StdlibStrEnum
-from . import pyver, PY3_3, PY3_4, PY3_5, PY3_6, PY3_7, PY3_11
+from . import pyver, PY3_3, PY3_4, PY3_5, PY3_6, PY3_7, PY3_11, PY3_12
 from . import add_stdlib_integration, remove_stdlib_integration
 
 from collections import OrderedDict
@@ -1361,7 +1361,12 @@ class TestStackoverflowAnswersV3(TestCase):
                 enum = _enum + identifier("enum") + LBRACE + enumList("names") + RBRACE
                 #
                 # find the cpp_enum_name ignoring other syntax and other enums
-                for item, start, stop in enum.scanString(file_contents):
+                if pyver < PY3_12:
+                    enum_scan = enum.scanString
+                else:
+                    # method renamed
+                    enum_scan = enum.scan_string
+                for item, start, stop in enum_scan(file_contents):
                     if item.enum != cpp_enum_name:
                         continue
                     id = 0
